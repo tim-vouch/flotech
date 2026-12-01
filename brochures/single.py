@@ -4,7 +4,8 @@
 
   page 1: the plan's name, why it matters (warranty or the law), three reasons to join
   page 2: the plan box, what's included, the 12-point service, QR code / link to join
-  page 3 (Certificate and Plus only): the plan's own feature: the gas safety certificate, or the free call-out
+  page 3 (Certificate and Plus only): the plan's own feature: the gas safety certificate, or the two extra checks
+  Priority Plus has no free call-out (removed 1 Dec 2026: a free visit when something breaks can count as insurance). Don't add one back.
   last page: the full plan terms, written out (nothing points to the website)
 Phone, website, email and join link are clickable. Shares the look, band and plan facts with build.py (the
 printed two-plan leaflets). Facts and terms should match site/boiler-care-plans/index.html.
@@ -23,16 +24,12 @@ REMINDER = ("A yearly reminder", "We remind you when your service is due. Then j
 WARRANTY = ("Warranty call-outs handled", "If the manufacturer&rsquo;s warranty covers a fault, we arrange the visit and follow it up for you.")
 CERT = ("Gas safety certificate", "For your boiler and gas hob, emailed to you, ready for your tenants.")
 CERT_REMIND = ("A reminder before it runs out", "So you can book the check in good time and stay legal.")
-CALLOUT = ("1 free call-out a year", "First hour of labour included. Fixed in that hour? You only pay for parts.")
 INHIBITOR = ("Inhibitor top-up", "Tested at your service and topped up, to stop rust and sludge in your heating.")
 UNVENTED = ("Unvented cylinder check", "If you have one, we check it and its safety valves at the same visit.")
 
 GAS_CHECKS = ["Gas tightness test (checking for leaks)", "Standing and working pressure", "Ventilation for your boiler and hob",
               "Flue flow test, so fumes are removed safely", "Flame picture on your hob or cooker", "Carbon monoxide check on your boiler",
               "Electrical bonding at the gas meter", "Flame failure devices working properly"]
-CALLOUT_COVERS = [("Boiler and controls", "Your boiler and flue, programmer, thermostats, zone valves and pump"),
-                  ("Central heating", "Radiators and their valves, expansion tank, air vents, pipework, hot water cylinder and immersion"),
-                  ("Plumbing", "Leaking pipes and joints, overflows, soil and vent pipes, tanks, and pipes from your stopcock to your taps and showers")]
 
 TERMS_ALL = ("Monthly payments by Direct Debit, price fixed for 12 months. Plans run for 12 months and renew each year; we write to you at least 28 days "
              "before. You can cancel within 14 days of receiving your agreement (you pay for any work already done). Priority booking is in normal "
@@ -137,36 +134,25 @@ PLANS = {
     "priority-plus": {
         "base": None, "for": "Best value, most peace of mind", "lines": ("Priority", "Plus"),
         "sub": ("Miss your yearly service and most manufacturers can refuse a warranty claim. Priority Plus covers your service, "
-                "gas safety certificate and a free call-out every year, for <b>&pound;28 a month</b>."),
-        "why": [("tool", "A free call-out every year", "If something stops working, your first call-out each year is free, with the first hour of labour included.")],
-        "intro": "Everything in Priority Certificate, plus a free call-out every year, an inhibitor top-up and your unvented cylinder checked.",
-        "items": [SERVICE, CERT, CALLOUT, INHIBITOR, UNVENTED,
+                "gas safety certificate, inhibitor top-up and unvented cylinder check every year, for <b>&pound;%d a month</b>." % B.PLUS_PRICE),
+        "why": [("tool", "Your heating looked after", "An inhibitor top-up and an unvented cylinder check at your yearly service, on top of your gas safety certificate.")],
+        "intro": "Everything in Priority Certificate, plus an inhibitor top-up and your unvented cylinder checked.",
+        "items": [SERVICE, CERT, INHIBITOR, UNVENTED,
                   ("Priority booking", "Front of our queue when something goes wrong, in normal working hours."),
                   ("Reminders", "When your service is due and before your certificate runs out."),
                   ("Warranty call-outs handled", "We arrange warranty visits with the manufacturer and follow them up for you.")],
-        "box": "callout",
-        "not": ["Parts, on any job (normal rates, and we always tell you the price first)",
-                "Labour after the first hour, and call-outs after your free one each year"],
-        "terms": (" The free call-out is in normal working hours, can be used once your plan has been running for 30 days, doesn&rsquo;t carry "
-                  "over, and doesn&rsquo;t cover faults that were already there when you joined."),
-        "v2": True, "terms_split": 2, "page2_box": "gas", "join": False, "feature": {
-            "title": "Your free call-out", "box": "callout", "layout": "callout",
-            "intro": "If something stops working, your first call-out each plan year is free, including the first hour of labour. Fixed within that hour? You only pay for any parts.",
-            "sections": [("How it works", [
-                ("Longer jobs", "If a fix takes more than an hour, we give you a price for the rest before we carry on. You decide."),
-                ("When you can use it", "Once your plan has been running for 30 days, in normal working hours. It doesn&rsquo;t carry over if you don&rsquo;t use it."),
-                ("What it doesn&rsquo;t cover", "Parts, on any job, and faults that were already there when you joined. Other call-outs are charged at our normal rate."),
-            ]), ("Also on Priority Plus", [
-                ("Inhibitor top-up", "Inhibitor is a liquid in your heating that stops radiators, pipes and your boiler rusting and filling with sludge. It weakens over the year, so we test it at your service and top it up."),
-                ("Unvented cylinder check", "If you have an unvented hot water cylinder, we check it and its safety valves at the same visit."),
-            ])]},
+        "box": "gas",
+        "not": ["Call-outs, repairs and parts (normal rates, and we always tell you the price first)",
+                "Other gas appliances, such as a gas fire (tell us and we&rsquo;ll quote to add them)"],
+        "terms": "",
+        "v2": True, "terms_split": 2, "page2_box": "gas", "join": False, "feature": {"layout": "extras"},
         "terms_full": [
             ("Paying for your plan", [
-                ("Paying", "&pound;28 a month by Direct Debit, including VAT."),
+                ("Paying", "&pound;%d a month by Direct Debit, including VAT." % B.PLUS_PRICE),
                 ("Your price", "Fixed for 12 months, even if our prices go up during that time."),
                 ("Renewing", "Your plan renews each year. At renewal your price only changes if our standard prices have changed, and we tell you at least 28 days before. You can choose not to renew."),
                 ("Cancelling", "You can cancel within 14 days of getting your agreement, and you only pay for work already done. After that, your plan runs to the end of its 12 months."),
-                ("Missed payments", "If a payment is missed, we let you know and take it again. If it&rsquo;s still unpaid after 14 days, priority booking and your free call-out are paused until you&rsquo;re up to date. If two payments are missed, we may end your plan, and you pay the normal price of any work already done, less what you&rsquo;ve paid."),
+                ("Missed payments", "If a payment is missed, we let you know and take it again. If it&rsquo;s still unpaid after 14 days, priority booking is paused until you&rsquo;re up to date. If two payments are missed, we may end your plan, and you pay the normal price of any work already done, less what you&rsquo;ve paid."),
                 ("Moving home", "Moving within our area? Your plan moves with you, and we check the boiler at your new home is in good working order at its first visit. If you move outside our area, your plan ends and you only pay for work already done."),
             ]),
             ("Your gas safety certificate", [
@@ -185,7 +171,7 @@ PLANS = {
             ]),
             ("Repairs and priority booking", [
                 ("Priority booking", "You go to the front of our queue in normal working hours. We can&rsquo;t promise a set response time."),
-                ("Repairs and parts", "Parts are never included. Other repairs are charged at our normal rates, and we always give you the price first."),
+                ("Repairs and parts", "Not included. If something needs fixing, we give you the price first and only start once you&rsquo;re happy."),
             ]),
             ("Your agreement with us", [
                 ("Who can join", "Properties in our area with one natural gas or oil boiler designed for home use, up to 70kW. Landlords need one plan per property."),
@@ -197,7 +183,7 @@ PLANS = {
         ],
     },
 }
-PRICE = {"priority-homeowner": 9, "priority-certificate": 13, "priority-plus": 28}
+PRICE = {"priority-homeowner": 9, "priority-certificate": 13, "priority-plus": B.PLUS_PRICE}
 
 B.ICONS["tool"] = '<path d="M14.7 6.3a4 4 0 0 0-5.4 5.2L4 16.8V20h3.2l5.3-5.3a4 4 0 0 0 5.2-5.4l-2.6 2.6-2.4-.6-.6-2.4 2.6-2.6z"/>'
 
@@ -328,7 +314,7 @@ a { color: inherit; text-decoration: none; }
 .v2t.roomy .tsec h4 { font-size: 10pt; margin-bottom: 1.8mm; }
 .v2t.roomy .tsec { margin-bottom: 4mm; }
 
-/* Priority Plus call-out page */
+/* Priority Plus extras page (shared boxes) */
 .v2c { padding: 7mm 9mm 33mm; height: 210mm; display: flex; flex-direction: column; justify-content: space-between; gap: 4mm; }
 .v2c .bx { margin-top: 0; padding: 4.4mm 5mm; }
 .v2c .bx h4 { font-size: 10.6pt; margin-bottom: 2.6mm; }
@@ -380,7 +366,7 @@ a { color: inherit; text-decoration: none; }
 .v2x .join .j b { font-size: 13pt; }
 .v2x .join .j p { font-size: 9.6pt; }
 .v2x .join .j p a { color: #6a2fe0; text-decoration: underline; text-underline-offset: 1.5px; }
-/* feature page (Priority Certificate: the certificate; Priority Plus: the free call-out) */
+/* feature page (Priority Certificate: the certificate; Priority Plus: the two extra checks) */
 .v2f { padding: 7mm 9mm 33mm; height: 210mm; display: flex; flex-direction: column; justify-content: space-between; }
 .v2f .bx { margin-top: 0; padding: 4mm 4.8mm; }
 .v2f .bx h4 { font-size: 11pt; margin-bottom: 2.8mm; }
@@ -406,8 +392,7 @@ def detail_box(kind):
     if kind == "gas":
         items = "".join(f"<li>{B.TICK}<span>{c}</span></li>" for c in GAS_CHECKS)
         return f'<div class="checks two"><h4>What your gas safety check covers</h4><ul>{items}</ul></div>'
-    cols = "".join(f"<div><b>{t}</b><p>{d}</p></div>" for t, d in CALLOUT_COVERS)
-    return f'<div class="checks"><h4>What your free call-out covers</h4><div class="cov">{cols}</div></div>'
+    return ""
 
 
 def leaflet(key):
@@ -453,16 +438,13 @@ def band_links():
 
 
 def box2(kind):
-    """The plan's own second box on page 2: what the gas safety check covers, or what the free call-out covers."""
+    """The plan's own second box on page 2: what the gas safety check covers."""
     if kind == "gas":
         order = list(GAS_CHECKS)   # the one item that wraps goes to the bottom of its column
         i, j = order.index("Flue flow test, so fumes are removed safely"), order.index("Flame failure devices working properly")
         order[i], order[j] = order[j], order[i]
         items = "".join(f"<li>{B.TICK}<span>{x}</span></li>" for x in order)
         return f'<div class="bx checks two"><h4>What your gas safety check covers</h4><ul>{items}</ul></div>'
-    if kind == "callout":
-        cols = "".join(f"<div><b>{t}</b><p>{d}</p></div>" for t, d in CALLOUT_COVERS)
-        return f'<div class="bx"><h4>What your free call-out covers</h4><div class="cov">{cols}</div></div>'
     return ""
 
 
@@ -478,31 +460,6 @@ LINE_ICONS = {   # simple 24px line icons, drawn in the brand gradient circle li
 def ricon(n):
     return (f'<span class="ric grad"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" '
             f'stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{LINE_ICONS[n]}</svg></span>')
-
-
-def callout_page(name, price, url):
-    covers = [("boiler", "Boiler and controls", ["Your boiler and flue", "Programmer and thermostats", "Zone valves and pump"]),
-              ("radiator", "Central heating", ["Radiators and their valves", "Expansion tank and air vents", "Heating pipework", "Hot water cylinder and immersion"]),
-              ("tap", "Plumbing", ["Leaking pipes and joints", "Overflows, soil and vent pipes", "Water tanks", "Pipes from your stopcock to your taps and showers"])]
-    cov = "".join(f'<div class="cv">{ricon(i)}<b>{t}</b><ul>' + "".join(f"<li>{B.TICK}<span>{x}</span></li>" for x in items) + "</ul></div>"
-                  for i, t, items in covers)
-    steps = [("Call us", "Ring us in normal working hours and we&rsquo;ll book you in as a priority."),
-             ("First hour free", "Fixed within the hour? You only pay for any parts."),
-             ("Longer job?", "We give you a price for the rest before we carry on. You decide.")]
-    st = "".join(f'<div class="st"><span class="n grad">{k}</span><b>{t}</b><p>{d}</p></div>' for k, (t, d) in enumerate(steps, 1))
-    good = ["One free call-out each plan year. It doesn&rsquo;t carry over",
-            "Other call-outs are charged at our normal rate",
-            "Parts aren&rsquo;t included, on any job",
-            "Faults that were already there when you joined aren&rsquo;t covered"]
-    gd = "".join(f"<li><i></i><span>{g}</span></li>" for g in good)
-    return f"""<section class="page v2c">
-  <div class="thead"><div><p class="ey">{name} &middot; &pound;{price} a month</p><h2>Your free call-out</h2></div>
-    <img src="logo-noslogan-centred.png" alt="Flotech"></div>
-  <div class="stats grad"><div><b>1</b><span>free call-out<br>every plan year</span></div><div><b>1 hour</b><span>of labour<br>included</span></div><div><b>30 days</b><span>and it&rsquo;s ready<br>to use</span></div></div>
-  <div class="bx"><h4>What it covers</h4><div class="cvs">{cov}</div></div>
-  <div class="bx"><h4>How it works</h4><div class="sts">{st}</div><ul class="good">{gd}</ul></div>
-  {band_links()}
-</section>"""
 
 
 def extras_page(name, price, url):
@@ -572,8 +529,8 @@ def leaflet_v2(key):
 </section>"""
     f = p.get("feature")
     feature_page = ""
-    if f and f.get("layout") == "callout":
-        feature_page = extras_page(name, PRICE[key], url) + callout_page(name, PRICE[key], url)
+    if f and f.get("layout") == "extras":
+        feature_page = extras_page(name, PRICE[key], url)
     elif f:
         secs = "".join(f'<div class="bx fsec"><h4>{h}</h4>' + "".join(f"<p><b>{t}.</b> {d}</p>" for t, d in items) + "</div>"
                        for h, items in f["sections"])

@@ -31,8 +31,8 @@ CERT = {"name": "Priority Certificate", "price": 13, "year": 156,
                   "Certificate emailed, ready for your tenants", "A reminder before it expires",
                   "Priority booking when something goes wrong"],
         "same": "The same £156 as a service and certificate booked separately, split into 12 payments."}
-PLUS_EXTRAS = ["1 free call-out a year, first hour of labour included", "Inhibitor top-up to protect your heating",
-               "Unvented cylinder check (if you have one)"]
+PLUS_PRICE = 23   # Priority Plus, a month (Darren, 1 Dec 2026: the free call-out was removed, so £28 became £23)
+PLUS_EXTRAS = ["Inhibitor top-up to protect your heating", "Unvented cylinder check (if you have one)"]
 PACKS = {
     "homeowner": {"for": "For homeowners", "base": HOME,
                   "sub": "Miss your yearly service and most manufacturers can refuse a warranty claim. Spread the cost: <b>£9 a month</b>, the same £108 as paying in one go.",
@@ -164,7 +164,7 @@ def leaflet(key):
     </div>
     <div class="plan pop"><span class="tag grad">Best value</span>
       <h3>Priority Plus</h3>
-      <div class="price"><b>£28</b><span>/month</span></div>
+      <div class="price"><b>£{PLUS_PRICE}</b><span>/month</span></div>
       <p class="vat">Including VAT · 12-month plan</p>
       <p class="every">Everything in {base['name']}, plus:</p>
       {ul(p['plus_items'])}
@@ -174,8 +174,7 @@ def leaflet(key):
     <div class="j"><b>Scan to join, or ask your engineer</b><p>{WEB}/boiler-care-plans</p></div></div>
   <div class="checks"><h4>What&rsquo;s in your 12-point annual boiler service</h4><ul>{checks}</ul></div>
   <p class="small">Monthly payments by Direct Debit. Plans run for 12 months and renew each year. Parts and repairs are charged at our normal rates and we
-    always tell you the price first. The Priority Plus free call-out can be used once your plan has been running for 30 days and doesn&rsquo;t cover faults that
-    were already there when you joined. Boilers over 5 years old may need new burner seals at the service, at an extra £40. Full terms at {WEB}/boiler-care-plans.
+    always tell you the price first. Boilers over 5 years old may need new burner seals at the service, at an extra £40. Full terms at {WEB}/boiler-care-plans.
     Flotech Heating &amp; Plumbing Ltd, company no. 08739272.</p>
   {band()}
 </section>"""
